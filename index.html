@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magali Borrello — Fullstack Developer & UX/UI Designer</title>
+
+    <!-- Favicon SVG inline para el navegador -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23FF4D6D'/%3E%3Cstop offset='50%25' stop-color='%239B5DE5'/%3E%3Cstop offset='100%25' stop-color='%2300F5D4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='18' fill='%2307070D' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M50 10 L51.5 14.5 L56 16 L51.5 17.5 L50 22 L48.5 17.5 L44 16 L48.5 14.5 Z' fill='%23FEE440'/%3E%3Ctext x='31' y='40' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='24' fill='url(%23g)'%3EMB%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Outfit (Display estilizada y vertical), Plus Jakarta Sans (Cuerpo) y JetBrains Mono (Código) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        dark: '#07070D',
+                        surface: '#11111C',
+                        neonCoral: '#FF4D6D',
+                        neonCyan: '#00F5D4',
+                        neonViolet: '#9B5DE5',
+                        neonLime: '#FEE440',
+                    },
+                    animation: {
+                        'float-slow': 'float 7s ease-in-out infinite',
+                        'float-medium': 'float 5s ease-in-out infinite reverse',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': {transform: 'translateY(0px) rotate(0deg)'},
+                            '50%': {transform: 'translateY(-22px) rotate(6deg)'},
+                        },
+                        marquee: {
+                            '0%': {transform: 'translateX(0%)'},
+                            '100%': {transform: 'translateX(-50%)'},
+                        },
+                        pulseGlow: {
+                            '0%, 100%': {opacity: '0.45', transform: 'scale(1)'},
+                            '50%': {opacity: '0.8', transform: 'scale(1.08)'},
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body class="font-sans antialiased bg-grid-pattern selection:bg-neonCoral selection:text-white">
+
+    <!-- CANVAS DE PARTÍCULAS INTERACTIVAS DE FONDO -->
+    <canvas id="particle-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- ORBES DE LUZ AMBIENTAL FLOTANTES -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-32 -left-24 w-96 h-96 bg-neonViolet/25 rounded-full blur-[130px] animate-pulse-glow">
+        </div>
+        <div class="absolute top-1/3 -right-24 w-[28rem] h-[28rem] bg-neonCyan/20 rounded-full blur-[140px] animate-pulse-glow"
+            style="animation-delay: 1.5s;"></div>
+        <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-neonCoral/20 rounded-full blur-[130px] animate-pulse-glow"
+            style="animation-delay: 3s;"></div>
+    </div>
+
+    <!-- NAVEGACIÓN FLOTANTE -->
+    <header class="fixed top-4 inset-x-0 z-40 px-4">
+        <nav
+            class="max-w-5xl mx-auto bg-surface/80 backdrop-blur-xl border border-white/10 rounded-full px-5 py-3 flex items-center justify-between shadow-2xl shadow-black/50">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span
+                    class="w-9 h-9 rounded-full bg-gradient-to-tr from-neonCoral via-neonViolet to-neonCyan flex items-center justify-center font-display font-bold text-dark text-sm group-hover:rotate-12 transition-transform">
+                    MB
+                </span>
+                <span class="font-display font-bold tracking-tight text-base sm:text-lg text-white">
+                    magali<span class="text-neonCyan">.uxdev</span>
+                </span>
+            </a>
+
+            <!-- Enlaces Desktop -->
+            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+                <a href="#proyectos" class="hover:text-neonCyan transition-colors">Proyectos</a>
+                <a href="#playground" class="hover:text-neonLime transition-colors">UI Lab</a>
+                <a href="#sobre-mi" class="hover:text-neonCoral transition-colors">Habilidades</a>
+                <a href="#contacto" class="hover:text-neonViolet transition-colors">Contacto</a>
+            </div>
+
+            <!-- Botón CTA -->
+            <div class="flex items-center gap-2">
+                <a href="#contacto"
+                    class="px-4 py-2 rounded-full bg-white text-dark font-semibold text-xs sm:text-sm hover:bg-neonCyan hover:text-dark transition-all shadow-lg hover:shadow-neonCyan/40 active:scale-95">
+                    Hablemos ✨
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="relative z-10">
+
+        <!-- HERO SECTION CON OBJETOS FLOTANTES CON PARALLAX -->
+        <section class="min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 max-w-6xl mx-auto relative">
+            <div class="grid lg:grid-cols-12 gap-12 items-center w-full">
+
+                <!-- Columna Izquierda: Copy & CTAs -->
+                <div class="lg:col-span-7 space-y-6 text-left">
+                    <div
+                        class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/15 backdrop-blur-md">
+                        <span class="w-2.5 h-2.5 rounded-full bg-neonCyan animate-ping"></span>
+                        <span class="text-xs sm:text-sm font-mono text-neonCyan font-medium">Disponible para
+                            proyectos</span>
+                    </div>
+
+                    <h1
+                        class="font-display font-bold text-4xl sm:text-6xl lg:text-[68px] leading-[1.12] tracking-[-0.02em]">
+                        Diseño interfaces que <span class="text-gradient-vibrant">enamoran</span> y código que <span
+                            class="underline decoration-neonLime decoration-4 underline-offset-8">escala</span>.
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-xl max-w-2xl leading-relaxed">
+                        Hola, soy <strong class="text-white">Magali Borrello</strong>. Combino investigación UX,
+                        sistemas de diseño vibrantes y desarrollo Fullstack moderno para transformar ideas complejas en
+                        productos digitales memorables.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#proyectos"
+                            class="px-7 py-4 rounded-2xl bg-gradient-to-r from-neonCoral via-neonViolet to-neonCyan text-white font-bold text-sm sm:text-base shadow-xl shadow-neonViolet/30 hover:scale-105 active:scale-95 transition-all flex items-center gap-2">
+                            Explorar Proyectos <i class="ph-bold ph-arrow-down-right text-lg"></i>
+                        </a>
+                        <a href="#playground"
+                            class="px-7 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm sm:text-base backdrop-blur-md transition-all flex items-center gap-2">
+                            <i class="ph-duotone ph-sliders text-neonLime text-xl"></i> Probar UI Lab
+                        </a>
+                    </div>
+
+
+                </div>
+
+                <!-- Columna Derecha: Composición Visual Dinámica con Objetos Flotantes -->
+                <div class="lg:col-span-5 relative flex items-center justify-center min-h-[380px] sm:min-h-[460px]"
+                    id="hero-stage">
+
+                    <!-- Aro orbital giratorio -->
+                    <div
+                        class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full border border-dashed border-neonViolet/40 animate-spin-slow">
+                    </div>
+                    <div class="absolute w-56 h-56 sm:w-72 sm:h-72 rounded-full border border-neonCyan/30 animate-spin-slow"
+                        style="animation-direction: reverse; animation-duration: 14s;"></div>
+
+                    <!-- Tarjeta Central Interactiva (Mockup App UI + Código) -->
+                    <div data-parallax="18"
+                        class="parallax-obj relative z-20 w-72 sm:w-80 rounded-3xl bg-surface/90 backdrop-blur-xl border border-white/15 p-5 shadow-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex gap-1.5">
+                                <span class="w-3 h-3 rounded-full bg-neonCoral"></span>
+                                <span class="w-3 h-3 rounded-full bg-neonLime"></span>
+                                <span class="w-3 h-3 rounded-full bg-neonCyan"></span>
+                            </div>
+                            <span
+                                class="text-[11px] font-mono text-gray-400 bg-white/5 px-2.5 py-0.5 rounded-full">DesignSystem.tsx</span>
+                        </div>
+
+                        <!-- Mini tarjeta visual dentro del mockup -->
+                        <div
+                            class="rounded-2xl bg-gradient-to-br from-neonViolet/30 via-neonCoral/20 to-neonCyan/30 p-4 border border-white/10 mb-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold text-neonCyan">Conversión UX</span>
+                                <span
+                                    class="text-xs font-bold bg-neonLime text-dark px-2 py-0.5 rounded-full">+142%</span>
+                            </div>
+                            <div class="h-2 w-full bg-dark/60 rounded-full overflow-hidden">
+                                <div class="h-full w-4/5 bg-gradient-to-r from-neonCoral to-neonCyan rounded-full">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Fragmento de código limpio -->
+                        <div
+                            class="bg-dark/80 rounded-xl p-3 font-mono text-[11px] text-gray-300 space-y-1 border border-white/5">
+                            <p><span class="text-neonCoral">const</span> <span class="text-neonCyan">createMagic</span>
+                                = () =&gt; &#123;</p>
+                            <p class="pl-3">uxUi: [<span class="text-neonLime">'Figma'</span>, <span
+                                    class="text-neonLime">'DesignSystems'</span>],</p>
+                            <p class="pl-3">fullstack: [<span class="text-neonLime">'TS'</span>, <span
+                                    class="text-neonLime">'Node'</span>, <span class="text-neonLime">'.NET'</span>,
+                                <span class="text-neonLime">'Java'</span>]
+                            </p>
+                            <p>&#125;;</p>
+                        </div>
+                    </div>
+
+                    <!-- Objeto Flotante 1: Píldora Figma / UX -->
+                    <div data-parallax="-28"
+                        class="parallax-obj absolute -top-2 right-2 sm:right-4 z-30 animate-float-slow">
+                        <div
+                            class="px-4 py-2.5 rounded-2xl bg-neonCoral text-white font-bold text-xs sm:text-sm shadow-lg shadow-neonCoral/40 flex items-center gap-2 -rotate-6">
+                            <i class="ph-fill ph-bezier-curve text-lg"></i> Figma & Prototipos
+                        </div>
+                    </div>
+
+                    <!-- Objeto Flotante 2: Badge Fullstack -->
+                    <div data-parallax="32"
+                        class="parallax-obj absolute bottom-4 -left-2 sm:left-0 z-30 animate-float-medium">
+                        <div
+                            class="px-4 py-2.5 rounded-2xl bg-neonCyan text-dark font-bold text-xs sm:text-sm shadow-lg shadow-neonCyan/40 flex items-center gap-2 rotate-6">
+                            <i class="ph-bold ph-code text-lg"></i> TS • Node • .NET • PHP • Python
+                        </div>
+                    </div>
+
+                    <!-- Objeto Flotante 3: Estrella Geométrica SVG -->
+                    <div data-parallax="-20" class="parallax-obj absolute top-10 -left-4 z-10 animate-spin-slow">
+                        <svg width="56" height="56" viewBox="0 0 60 60" fill="none">
+                            <path d="M30 0L36.5 23.5L60 30L36.5 36.5L30 60L23.5 36.5L0 30L23.5 23.5L30 0Z"
+                                fill="#FEE440" />
+                        </svg>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MARQUESINA CINÉTICA DE ESPECIALIDADES -->
+        <div
+            class="py-5 bg-gradient-to-r from-neonCoral via-neonViolet to-neonCyan text-dark font-display font-bold text-sm sm:text-lg uppercase tracking-wider overflow-hidden border-y border-white/20 rotate-[-1deg] scale-105 my-8 shadow-xl">
+            <div class="flex whitespace-nowrap animate-marquee">
+                <div class="flex items-center gap-8 mx-4">
+                    <span>✦ UX Research & UI Systems</span>
+                    <span>✦ HTML5 • CSS3 • JavaScript • TypeScript</span>
+                    <span>✦ Node.js • Python • Java • PHP</span>
+                    <span>✦ C# & .NET Ecosystem</span>
+                    <span>✦ MySQL & PostgreSQL</span>
+                    <span>✦ Microinteracciones & Motion</span>
+                </div>
+                <div class="flex items-center gap-8 mx-4" aria-hidden="true">
+                    <span>✦ UX Research & UI Systems</span>
+                    <span>✦ HTML5 • CSS3 • JavaScript • TypeScript</span>
+                    <span>✦ Node.js • Python • Java • PHP</span>
+                    <span>✦ C# & .NET Ecosystem</span>
+                    <span>✦ MySQL & PostgreSQL</span>
+                    <span>✦ Microinteracciones & Motion</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN PROYECTOS DESTACADOS CON 3D TILT Y FILTROS -->
+        <section id="proyectos" class="py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+                <div>
+                    <span class="text-neonCoral font-mono text-xs sm:text-sm uppercase tracking-widest font-semibold">01
+                        / Trabajo Seleccionado</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl leading-[1.15] tracking-[-0.015em] mt-2">
+                        Casos de Estudio <span class="text-neonCyan">Interactivos</span>
+                    </h2>
+                </div>
+
+                <!-- Filtros por Rol -->
+                <!-- <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button data-filter="all"
+                        class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-dark transition-all">Todos</button>
+                    <button data-filter="ux"
+                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/15 transition-all">UX
+                        / UI Design</button>
+                    <button data-filter="fullstack"
+                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/15 transition-all">Fullstack
+                        App</button>
+                    <button data-filter="system"
+                        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/5 text-gray-300 hover:bg-white/15 transition-all">Design
+                        System</button>
+                </div> -->
+            </div>
+
+            <!-- Grid de Proyectos -->
+            <div class="grid md:grid-cols-2 gap-8" id="projects-grid">
+                <!-- Proyecto 1: Gestión Hotelera (PensionSP Pro / HotelSP) -->
+                <article data-category="ux fullstack"
+                    class="project-card reveal tilt-card group rounded-3xl bg-surface border border-white/10 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div
+                            class="h-56 sm:h-64 bg-gradient-to-br from-[#141E30] via-[#241B4B] to-[#9B5DE5]/35 p-6 relative overflow-hidden flex items-center justify-center">
+                            <div
+                                class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-neonViolet/30 blur-2xl group-hover:scale-125 transition-transform duration-500">
+                            </div>
+                            <!-- Mockup UI Matriz de Habitaciones -->
+                            <div
+                                class="w-full max-w-xs bg-dark/85 backdrop-blur-md rounded-2xl p-4 border border-white/15 shadow-2xl transform group-hover:-translate-y-2 transition-transform duration-300 space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-mono text-neonCyan">HotelSP</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded-full bg-neonViolet/20 text-neonViolet text-[10px] font-bold">Código
+                                        privado</span>
+                                </div>
+                                <div class="grid grid-cols-4 gap-1.5 text-[10px] font-mono text-center">
+                                    <div class="py-2 rounded-lg bg-neonCyan/20 text-neonCyan border border-neonCyan/30">
+                                        101</div>
+                                    <div
+                                        class="py-2 rounded-lg bg-neonCoral/20 text-neonCoral border border-neonCoral/30">
+                                        102</div>
+                                    <div class="py-2 rounded-lg bg-neonLime/20 text-neonLime border border-neonLime/30">
+                                        103</div>
+                                    <div class="py-2 rounded-lg bg-neonCyan/20 text-neonCyan border border-neonCyan/30">
+                                        104</div>
+                                    <div class="py-2 rounded-lg bg-neonLime/20 text-neonLime border border-neonLime/30">
+                                        201</div>
+                                    <div class="py-2 rounded-lg bg-neonCyan/20 text-neonCyan border border-neonCyan/30">
+                                        202</div>
+                                    <div class="py-2 rounded-lg bg-white/5 text-gray-400 border border-white/10">203
+                                    </div>
+                                    <div
+                                        class="py-2 rounded-lg bg-neonCoral/20 text-neonCoral border border-neonCoral/30">
+                                        204</div>
+                                </div>
+                                <div class="flex justify-between text-[10px] text-gray-400">
+                                    <span>Ocupación: <strong class="text-white">84%</strong></span>
+                                    <span>B2B &amp; Mora</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonViolet/15 text-neonViolet text-xs font-semibold">UX/UI</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonCyan/15 text-neonCyan text-xs font-semibold">Fullstack</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonLime/15 text-neonLime text-xs font-semibold">Hospitality</span>
+                            </div>
+                            <h3
+                                class="font-display font-bold text-2xl text-white group-hover:text-neonViolet transition-colors">
+                                PensionSP Pro / HotelSP — Gestión Hotelera
+                            </h3>
+                            <p class="text-gray-400 text-sm sm:text-base mt-2 leading-relaxed">
+                                Plataforma operativa con matriz de habitaciones, check-in/check-out, gobernanza,
+                                mantenimiento, facturación y cuentas corporativas B2B.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-8 pb-6 flex items-center justify-between">
+                        <button onclick="openCaseStudy(1)"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-neonLime transition-colors">
+                            Ver caso de estudio <i class="ph-bold ph-arrow-up-right text-base"></i>
+                        </button>
+                        <span class="text-xs font-mono text-gray-500">Caso privado</span>
+                    </div>
+                </article>
+
+                <!-- Proyecto 2: Design System (@g2m/ui & @g2m/tokens) -->
+                <article data-category="system fullstack"
+                    class="project-card reveal tilt-card group rounded-3xl bg-surface border border-white/10 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div
+                            class="h-56 sm:h-64 bg-gradient-to-br from-[#0B252C] via-[#13293D] to-[#00F5D4]/30 p-6 relative overflow-hidden flex items-center justify-center">
+                            <div
+                                class="absolute -left-8 -bottom-8 w-40 h-40 rounded-full bg-neonCyan/30 blur-2xl group-hover:scale-125 transition-transform duration-500">
+                            </div>
+                            <!-- Mockup Design System Tokens -->
+                            <div
+                                class="w-full max-w-xs bg-dark/85 backdrop-blur-md rounded-2xl p-4 border border-white/15 shadow-2xl transform group-hover:-translate-y-2 transition-transform duration-300 space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-mono text-neonLime">@g2m/ui</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded-full bg-neonCyan/20 text-neonCyan text-[10px] font-bold">Código
+                                        privado</span>
+                                </div>
+                                <div class="grid grid-cols-4 gap-2">
+                                    <div class="h-9 rounded-lg bg-neonCoral"></div>
+                                    <div class="h-9 rounded-lg bg-neonViolet"></div>
+                                    <div class="h-9 rounded-lg bg-neonCyan"></div>
+                                    <div class="h-9 rounded-lg bg-neonLime"></div>
+                                </div>
+                                <div class="flex gap-2">
+                                    <span
+                                        class="px-2.5 py-1 rounded-lg bg-white text-dark text-[11px] font-bold">g2m-button</span>
+                                    <span
+                                        class="px-2.5 py-1 rounded-lg border border-white/20 text-white text-[11px]">Storybook</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonCyan/15 text-neonCyan text-xs font-semibold">Design
+                                    System</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonViolet/15 text-neonViolet text-xs font-semibold">Lit
+                                    &amp; TypeScript</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonLime/15 text-neonLime text-xs font-semibold">Storybook</span>
+                            </div>
+                            <h3
+                                class="font-display font-bold text-2xl text-white group-hover:text-neonCyan transition-colors">
+                                Sistema de Diseño
+                            </h3>
+                            <p class="text-gray-400 text-sm sm:text-base mt-2 leading-relaxed">
+                                Librería de Web Components y tokens CSS en monorepo con grilla de 8px, documentación en
+                                Storybook y pruebas unitarias con Vitest y Bun.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-8 pb-6 flex items-center justify-between">
+                        <button onclick="openCaseStudy(2)"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-neonLime transition-colors">
+                            Ver caso de estudio <i class="ph-bold ph-arrow-up-right text-base"></i>
+                        </button>
+                        <span class="text-xs font-mono text-gray-500">Caso privado</span>
+                    </div>
+                </article>
+
+                <!-- Proyecto 3: Gestor de Encuestas Laborales -->
+                <article data-category="ux fullstack"
+                    class="project-card reveal tilt-card group rounded-3xl bg-surface border border-white/10 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div
+                            class="h-56 sm:h-64 bg-gradient-to-br from-[#1E1338] via-[#2B154A] to-[#00F5D4]/25 p-6 relative overflow-hidden flex items-center justify-center">
+                            <div
+                                class="absolute -right-8 -bottom-8 w-40 h-40 rounded-full bg-neonLime/25 blur-2xl group-hover:scale-125 transition-transform duration-500">
+                            </div>
+                            <!-- Mockup UI Encuestas -->
+                            <div
+                                class="w-full max-w-xs bg-dark/85 backdrop-blur-md rounded-2xl p-4 border border-white/15 shadow-2xl transform group-hover:-translate-y-2 transition-transform duration-300 space-y-2.5">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-mono text-gray-300">Clima Laboral</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded-full bg-neonLime/20 text-neonLime text-[10px] font-bold">88%
+                                        Resp.</span>
+                                </div>
+                                <div class="space-y-2">
+                                    <div>
+                                        <div class="flex justify-between text-[10px] text-gray-400 mb-1">
+                                            <span>Operaciones</span><span>92%</span>
+                                        </div>
+                                        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                            <div class="h-full w-[92%] bg-neonCyan rounded-full"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-[10px] text-gray-400 mb-1">
+                                            <span>Soporte</span><span>81%</span>
+                                        </div>
+                                        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                            <div class="h-full w-[81%] bg-neonViolet rounded-full"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-[10px] text-gray-400 mb-1">
+                                            <span>Comercial</span><span>76%</span>
+                                        </div>
+                                        <div class="h-1.5 bg-white/10 rounded-full overflow-hidden">
+                                            <div class="h-full w-[76%] bg-neonCoral rounded-full"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonCoral/15 text-neonCoral text-xs font-semibold">Backoffice
+                                    UX</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonCyan/15 text-neonCyan text-xs font-semibold">Fullstack</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonViolet/15 text-neonViolet text-xs font-semibold">PostgreSQL</span>
+                            </div>
+                            <h3
+                                class="font-display font-bold text-2xl text-white group-hover:text-neonLime transition-colors">
+                                Gestor de Encuestas Laborales
+                            </h3>
+                            <p class="text-gray-400 text-sm sm:text-base mt-2 leading-relaxed">
+                                Sistema interno para diseñar, distribuir y consolidar relevamientos con control de
+                                acceso, estados de respuesta y tableros ejecutivos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-8 pb-6 flex items-center justify-between">
+                        <button onclick="openCaseStudy(3)"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-neonLime transition-colors">
+                            Ver caso de estudio <i class="ph-bold ph-arrow-up-right text-base"></i>
+                        </button>
+                        <span class="text-xs font-mono text-gray-500">Caso privado</span>
+                    </div>
+                </article>
+
+                <!-- Proyecto 4: G2M WMS — Trazabilidad y Recepción Logística -->
+                <article data-category="ux fullstack system"
+                    class="project-card reveal tilt-card group rounded-3xl bg-surface border border-white/10 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div
+                            class="h-56 sm:h-64 bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#FEE440]/25 p-6 relative overflow-hidden flex items-center justify-center">
+                            <div
+                                class="absolute -left-8 -top-8 w-40 h-40 rounded-full bg-neonLime/25 blur-2xl group-hover:scale-125 transition-transform duration-500">
+                            </div>
+                            <!-- Mockup UI WMS -->
+                            <div
+                                class="w-full max-w-xs bg-dark/85 backdrop-blur-md rounded-2xl p-4 border border-white/15 shadow-2xl transform group-hover:-translate-y-2 transition-transform duration-300 space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-mono text-neonLime">G2M WMS</span>
+                                    <span
+                                        class="px-2 py-0.5 rounded-full bg-white/10 text-gray-200 text-[10px] font-bold">Escaneo
+                                        activo</span>
+                                </div>
+                                <div class="space-y-1.5 text-[11px] font-mono">
+                                    <div
+                                        class="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/10">
+                                        <span class="text-gray-300">RECEPCIÓN</span>
+                                        <span class="text-neonCyan">● OK</span>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/10">
+                                        <span class="text-gray-300">PROCESAMIENTO</span>
+                                        <span class="text-neonLime">● 14 cajas</span>
+                                    </div>
+                                    <div
+                                        class="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/10">
+                                        <span class="text-gray-300">PREPARACIÓN</span>
+                                        <span class="text-neonCoral">● Remito</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonLime/15 text-neonLime text-xs font-semibold">WMS
+                                    &amp; Logística</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonCyan/15 text-neonCyan text-xs font-semibold">C#
+                                    / .NET</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonViolet/15 text-neonViolet text-xs font-semibold">SQL</span>
+                            </div>
+                            <h3
+                                class="font-display font-bold text-2xl text-white group-hover:text-neonLime transition-colors">
+                                Trazabilidad Logística
+                            </h3>
+                            <p class="text-gray-400 text-sm sm:text-base mt-2 leading-relaxed">
+                                Interfaces de escritorio para recepción, procesamiento y preparación: desconsolidación
+                                de pallets, escaneo por caja e impresión de remitos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-8 pb-6 flex items-center justify-between">
+                        <button onclick="openCaseStudy(4)"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-neonLime transition-colors">
+                            Ver caso de estudio <i class="ph-bold ph-arrow-up-right text-base"></i>
+                        </button>
+                        <span class="text-xs font-mono text-gray-500">Caso privado</span>
+                    </div>
+                </article>
+
+                <!-- Proyecto 5: Landing Corporativa — WordPress -->
+                <article data-category="ux"
+                    class="project-card reveal tilt-card group rounded-3xl bg-surface border border-white/10 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <div
+                            class="h-56 sm:h-64 bg-gradient-to-br from-[#2B190E] via-[#3A1C2E] to-[#FF4D6D]/30 p-6 relative overflow-hidden flex items-center justify-center">
+                            <div
+                                class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-neonCoral/30 blur-2xl group-hover:scale-125 transition-transform duration-500">
+                            </div>
+                            <!-- Mockup UI Landing -->
+                            <div
+                                class="w-full max-w-xs bg-dark/85 backdrop-blur-md rounded-2xl p-4 border border-white/15 shadow-2xl transform group-hover:-translate-y-2 transition-transform duration-300 space-y-2.5">
+                                <div class="flex items-center gap-1.5 mb-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-neonCoral"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-neonLime"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-neonCyan"></span>
+                                    <span class="ml-auto text-[10px] font-mono text-gray-400">wordpress</span>
+                                </div>
+                                <div class="h-3 w-2/3 rounded bg-white/80"></div>
+                                <div class="h-2 w-full rounded bg-white/20"></div>
+                                <div class="h-2 w-4/5 rounded bg-white/20"></div>
+                                <div class="pt-2 flex gap-2">
+                                    <span
+                                        class="px-3 py-1 rounded-full bg-gradient-to-r from-neonCoral to-neonViolet text-[10px] font-bold text-white">CTA
+                                        Principal</span>
+                                    <span
+                                        class="px-3 py-1 rounded-full border border-white/20 text-[10px] text-gray-300">Ver
+                                        más</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonCoral/15 text-neonCoral text-xs font-semibold">WordPress</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonCyan/15 text-neonCyan text-xs font-semibold">PHP
+                                    &amp; MySQL</span>
+                                <span class="px-3 py-1 rounded-full bg-white/10 text-gray-200 text-xs font-semibold">CSS
+                                    / JS</span>
+                            </div>
+                            <h3
+                                class="font-display font-bold text-2xl text-white group-hover:text-neonCoral transition-colors">
+                                Landing Corporativa — WordPress
+                            </h3>
+                            <p class="text-gray-400 text-sm sm:text-base mt-2 leading-relaxed">
+                                Sitio comercial modular orientado a conversión, optimizado para carga rápida y editable
+                                por el equipo sin romper el sistema visual.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-8 pb-6 flex items-center justify-between">
+                        <button onclick="openCaseStudy(5)"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-neonLime transition-colors">
+                            Ver caso de estudio <i class="ph-bold ph-arrow-up-right text-base"></i>
+                        </button>
+                        <span class="text-xs font-mono text-gray-500">Caso privado</span>
+                    </div>
+                </article>
+                <!-- Proyecto: Pan Comido -->
+                <article data-category="ux fullstack"
+                    class="project-card reveal tilt-card group rounded-3xl bg-surface border border-white/10 overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <!-- Header visual con mockup estilo gastronomía -->
+                        <div
+                            class="h-56 sm:h-64 bg-gradient-to-br from-[#2A141D] via-[#1B122C] to-[#FF4D6D]/35 p-6 relative overflow-hidden flex items-center justify-center">
+                            <div
+                                class="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-neonCoral/30 blur-2xl group-hover:scale-125 transition-transform duration-500">
+                            </div>
+                            <!-- Mockup UI Pan Comido -->
+                            <div
+                                class="w-full max-w-xs bg-dark/85 backdrop-blur-md rounded-2xl p-4 border border-white/15 shadow-2xl transform group-hover:-translate-y-2 transition-transform duration-300 space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-mono text-neonLime">Pan Comido</span>
+                                    <!-- <span
+                                        class="px-2 py-0.5 rounded-full bg-neonCoral/20 text-neonCoral text-[10px] font-bold">Código
+                                        privado</span> -->
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 text-center">
+                                    <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                                        <p class="font-display font-bold text-lg text-neonCyan">12</p>
+                                        <p class="text-[10px] text-gray-400">Mesas</p>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                                        <p class="font-display font-bold text-lg text-neonLime">28</p>
+                                        <p class="text-[10px] text-gray-400">Pedidos</p>
+                                    </div>
+                                    <div class="p-2 rounded-xl bg-white/5 border border-white/10">
+                                        <p class="font-display font-bold text-lg text-neonCoral">4</p>
+                                        <p class="text-[10px] text-gray-400">Cocina</p>
+                                    </div>
+                                </div>
+                                <div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+                                    <div
+                                        class="h-full w-3/4 bg-gradient-to-r from-neonCoral via-neonViolet to-neonCyan rounded-full">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8">
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonCoral/15 text-neonCoral text-xs font-semibold">Proyecto
+                                    Final</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonCyan/15 text-neonCyan text-xs font-semibold">Fullstack</span>
+                                <span
+                                    class="px-3 py-1 rounded-full bg-neonViolet/15 text-neonViolet text-xs font-semibold">UX/UI</span>
+                            </div>
+                            <h3
+                                class="font-display font-bold text-2xl text-white group-hover:text-neonCoral transition-colors">
+                                Pan Comido — Gestión Gastronómica
+                            </h3>
+                            <p class="text-gray-400 text-sm sm:text-base mt-2 leading-relaxed">
+                                Sistema integral para comercios gastronómicos que centraliza pedidos, mesas, carta y
+                                operación diaria en una interfaz pensada para hora pico.
+                                <a href="https://schamorro881.github.io/pan-comido-landing/" target="_blank"
+                                    rel="noopener noreferrer" onclick="event.stopPropagation()"
+                                    class="inline-flex items-center gap-1 ml-1 text-neonCyan font-semibold underline decoration-neonCyan/50 underline-offset-4 hover:text-neonLime hover:decoration-neonLime transition-colors">
+                                    Ver landing <i class="ph-bold ph-arrow-up-right text-sm"></i>
+                                </a>
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-8 pb-6 flex items-center justify-between">
+                        <button onclick="openCaseStudy(0)"
+                            class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-neonLime transition-colors">
+                            Ver caso de estudio <i class="ph-bold ph-arrow-up-right text-base"></i>
+                        </button>
+                        <span class="text-xs font-mono text-gray-500">Caso público</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN INTERACTIVA: UI PLAYGROUND (DEMOSTRACIÓN DE HABILIDAD UX + FRONTEND) -->
+        <section id="playground" class="py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div
+                class="reveal rounded-[2rem] bg-gradient-to-br from-surface via-[#161626] to-surface border border-white/15 p-6 sm:p-12 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-72 h-72 bg-neonLime/10 rounded-full blur-3xl pointer-events-none">
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <!-- Controles de Tokens en Vivo -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonLime/15 text-neonLime text-xs font-bold uppercase tracking-wider">
+                            ⚡ Laboratorio UI en Vivo
+                        </div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl leading-[1.18] tracking-[-0.015em]">
+                            Diseña con <span class="text-gradient-vibrant">Tokens Reales</span>
+                        </h2>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Como Fullstack Designer, conecto decisiones visuales directamente con el código. Juega con
+                            los parámetros y mira cómo cambian la interfaz y el código generado en tiempo real:
+                        </p>
+
+                        <!-- Selector de Color de Acento -->
+                        <div class="space-y-2">
+                            <label class="text-xs font-mono uppercase text-gray-400">1. Color de Acento (Brand
+                                Token)</label>
+                            <div class="flex gap-3">
+                                <button onclick="setLabColor('#FF4D6D', 'Neon Coral')"
+                                    class="w-10 h-10 rounded-full bg-[#FF4D6D] ring-2 ring-offset-2 ring-offset-surface ring-white transition-transform hover:scale-110"
+                                    aria-label="Coral"></button>
+                                <button onclick="setLabColor('#00F5D4', 'Cyber Cyan')"
+                                    class="w-10 h-10 rounded-full bg-[#00F5D4] transition-transform hover:scale-110"
+                                    aria-label="Cyan"></button>
+                                <button onclick="setLabColor('#9B5DE5', 'Electric Violet')"
+                                    class="w-10 h-10 rounded-full bg-[#9B5DE5] transition-transform hover:scale-110"
+                                    aria-label="Violeta"></button>
+                                <button onclick="setLabColor('#FEE440', 'Solar Lime')"
+                                    class="w-10 h-10 rounded-full bg-[#FEE440] transition-transform hover:scale-110"
+                                    aria-label="Lima"></button>
+                            </div>
+                        </div>
+
+                        <!-- Control de Border Radius -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-mono">
+                                <span class="text-gray-400">2. Curvatura (Border Radius)</span>
+                                <span id="radius-value" class="text-neonCyan font-bold">24px</span>
+                            </div>
+                            <input type="range" id="radius-slider" min="4" max="36" value="24"
+                                class="w-full accent-neonCyan cursor-pointer">
+                        </div>
+
+                        <!-- Control de Elevación / Glow -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-mono">
+                                <span class="text-gray-400">3. Intensidad Glow (Shadow)</span>
+                                <span id="glow-value" class="text-neonCoral font-bold">40%</span>
+                            </div>
+                            <input type="range" id="glow-slider" min="0" max="80" value="40"
+                                class="w-full accent-neonCoral cursor-pointer">
+                        </div>
+                    </div>
+
+                    <!-- Vista Previa Interactiva + Código Dinámico -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div id="lab-preview-card" class="p-6 sm:p-8 bg-dark border-2 transition-all duration-200"
+                            style="border-color: #FF4D6D; border-radius: 24px; box-shadow: 0 20px 50px rgba(255, 77, 109, 0.4);">
+                            <div class="flex items-center justify-between mb-4">
+                                <span id="lab-badge" class="px-3 py-1 text-xs font-bold text-dark"
+                                    style="background-color: #FF4D6D; border-radius: 12px;">
+                                    Componente React
+                                </span>
+                                <i class="ph-fill ph-sparkle text-2xl" id="lab-icon" style="color: #FF4D6D;"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-white mb-2">
+                                Tarjeta Adaptativa Inteligente
+                            </h3>
+                            <p class="text-gray-400 text-sm mb-5">
+                                Este componente actualiza sus propiedades CSS y tokens JSON instantáneamente sin perder
+                                accesibilidad.
+                            </p>
+                            <button id="lab-cta" onclick="triggerConfettiToast()"
+                                class="w-full py-3 font-bold text-sm text-dark transition-transform active:scale-95"
+                                style="background-color: #FF4D6D; border-radius: 14px;">
+                                Probar Microinteracción ✨
+                            </button>
+                        </div>
+
+                        <!-- Salida de Código en Vivo -->
+                        <div
+                            class="bg-dark/90 rounded-2xl p-4 border border-white/10 font-mono text-xs text-gray-300 overflow-x-auto">
+                            <pre id="lab-code-output">const themeToken = {
+                                    accent: "#FF4D6D",
+                                    radius: "24px",
+                                    glowOpacity: 0.40
+                                    };</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN SOBRE MÍ: ENFOQUE HÍBRIDO DISEÑO + CÓDIGO -->
+        <section id="sobre-mi" class="py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+            <div class="reveal text-center max-w-3xl mx-auto mb-16">
+                <span class="text-neonViolet font-mono text-xs sm:text-sm uppercase tracking-widest font-semibold">02 /
+                    Superpoder Híbrido</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl leading-[1.15] tracking-[-0.015em] mt-2">
+                    Donde el píxel perfecto se encuentra con la <span class="text-neonLime">arquitectura limpia</span>
+                </h2>
+                <p class="text-gray-300 mt-4 text-base sm:text-lg">
+                    Elimino la brecha entre diseño y desarrollo: prototipo pensando en componentes reales y programo
+                    pensando en las emociones del usuario.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Pilar 1 -->
+                <div
+                    class="reveal p-7 rounded-3xl bg-surface border border-white/10 hover:border-neonCoral/60 transition-all group">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-neonCoral/15 text-neonCoral flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="ph-duotone ph-paint-brush-broad"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">UX Strategy & UI Visual</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Investigación con usuarios, arquitectura de información, wireframing, sistemas de diseño y
+                        dirección de arte digital vibrante.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 text-xs font-mono text-gray-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5">Figma</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5">Prototyping</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5">WCAG</span>
+                    </div>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div
+                    class="reveal p-7 rounded-3xl bg-surface border border-white/10 hover:border-neonCyan/60 transition-all group">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-neonCyan/15 text-neonCyan flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="ph-duotone ph-browsers"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Frontend & Interactividad</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        Interfaces reactivas de alto rendimiento con arquitectura semántica, animaciones fluidas y
+                        adaptación total en dispositivos móviles.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 text-xs font-mono text-gray-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-neonCyan">HTML5</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-neonCyan">CSS3</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-neonCyan">JavaScript</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-neonCyan">TypeScript</span>
+                    </div>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div
+                    class="reveal p-7 rounded-3xl bg-surface border border-white/10 hover:border-neonLime/60 transition-all group">
+                    <div
+                        class="w-14 h-14 rounded-2xl bg-neonLime/15 text-neonLime flex items-center justify-center text-3xl mb-5 group-hover:scale-110 transition-transform">
+                        <i class="ph-duotone ph-database"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl text-white mb-3">Backend & Bases de Datos</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        APIs escalables, arquitectura empresarial, automatización y modelado de datos relacionales para
+                        productos robustos de punta a punta.
+                    </p>
+                    <div class="flex flex-wrap gap-1.5 text-xs font-mono text-gray-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-neonLime">Node.js</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-neonLime">Java</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-neonLime">Python</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-neonLime">PHP</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-neonLime">C# / .NET</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-neonViolet">MySQL</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/5 text-neonViolet">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matriz Visual de Stack Completo -->
+            <div class="reveal mt-10 p-6 sm:p-8 rounded-3xl bg-surface/80 border border-white/10 backdrop-blur-md">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                    <h4 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                        <i class="ph-fill ph-stack text-neonCyan"></i> Stack Técnico Completo
+                    </h4>
+                    <span class="text-xs font-mono text-gray-400">Frontend • Backend • Databases • UX/UI</span>
+                </div>
+                <div class="flex flex-wrap gap-2.5">
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonCoral/10 border border-neonCoral/30 text-neonCoral font-mono text-xs font-semibold">HTML5</span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonCoral/10 border border-neonCoral/30 text-neonCoral font-mono text-xs font-semibold">CSS3</span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonLime/10 border border-neonLime/30 text-neonLime font-mono text-xs font-semibold">JavaScript
+                        (ES6+)</span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonCyan/10 border border-neonCyan/30 text-neonCyan font-mono text-xs font-semibold">TypeScript</span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonCyan/10 border border-neonCyan/30 text-neonCyan font-mono text-xs font-semibold">Node.js</span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonViolet/10 border border-neonViolet/30 text-neonViolet font-mono text-xs font-semibold">C#</span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonViolet/10 border border-neonViolet/30 text-neonViolet font-mono text-xs font-semibold">.NET</span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonCoral/10 border border-neonCoral/30 text-neonCoral font-mono text-xs font-semibold">Java</span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonLime/10 border border-neonLime/30 text-neonLime font-mono text-xs font-semibold">Python</span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonViolet/10 border border-neonViolet/30 text-neonViolet font-mono text-xs font-semibold">PHP</span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonCyan/10 border border-neonCyan/30 text-neonCyan font-mono text-xs font-semibold">MySQL</span>
+                    <span
+                        class="px-3.5 py-1.5 rounded-xl bg-neonCyan/10 border border-neonCyan/30 text-neonCyan font-mono text-xs font-semibold">PostgreSQL</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN CONTACTO VIBRANTE -->
+        <section id="contacto" class="py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+            <div
+                class="reveal rounded-[2.5rem] bg-gradient-to-tr from-neonCoral/20 via-surface to-neonCyan/20 border border-white/15 p-8 sm:p-14 relative overflow-hidden">
+                <div class="relative z-10 grid lg:grid-cols-12 gap-10">
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="text-neonCyan font-mono text-xs uppercase tracking-widest font-semibold">03 /
+                            Conectemos</span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl leading-[1.18] tracking-[-0.015em]">
+                            ¿Creamos algo <span class="text-gradient-vibrant">extraordinario</span> juntos?
+                        </h2>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            Ya sea un producto desde cero, un rediseño UX de alto impacto o liderazgo técnico-creativo,
+                            escríbeme y hagámoslo realidad.
+                        </p>
+
+                        <!-- Copiar Email Rápido -->
+                        <div class="pt-2">
+                            <button onclick="copyEmail()"
+                                class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-dark/80 border border-white/15 hover:border-neonCyan text-sm font-mono text-white transition-all">
+                                <i class="ph-duotone ph-envelope-simple text-neonCyan text-lg"></i>
+                                <span id="email-text">magaliborrello@gmail.com</span>
+                                <i class="ph-bold ph-copy text-gray-400"></i>
+                            </button>
+                        </div>
+
+                        <!-- Redes -->
+                        <div class="flex gap-3 pt-2">
+                            <a href="#contacto" aria-label="Dribbble"
+                                class="w-11 h-11 rounded-full bg-white/10 hover:bg-neonCoral hover:text-white flex items-center justify-center transition-all">
+                                <i class="ph-bold ph-dribbble-logo text-xl"></i>
+                            </a>
+                            <a href="https://github.com/MagaliBelen" aria-label="GitHub"
+                                class="w-11 h-11 rounded-full bg-white/10 hover:bg-neonCyan hover:text-dark flex items-center justify-center transition-all">
+                                <i class="ph-bold ph-github-logo text-xl"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/magali-julian-borrello-28a59a203/" aria-label="LinkedIn"
+                                class="w-11 h-11 rounded-full bg-white/10 hover:bg-neonViolet hover:text-white flex items-center justify-center transition-all">
+                                <i class="ph-bold ph-linkedin-logo text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Formulario Interactivo -->
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)"
+                        class="lg:col-span-7 space-y-4 bg-dark/70 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-white/10">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-mono text-gray-400 mb-1.5">Tu Nombre</label>
+                                <input type="text" required placeholder="Ej. Sofía Méndez"
+                                    class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-mono text-gray-400 mb-1.5">Tu Email</label>
+                                <input type="email" required placeholder="sofia@empresa.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono text-gray-400 mb-1.5">¿Qué necesitas?</label>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" class="peer sr-only" checked>
+                                    <span
+                                        class="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 peer-checked:bg-neonCoral peer-checked:text-white peer-checked:border-neonCoral transition-all">Diseño
+                                        UX/UI</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" class="peer sr-only">
+                                    <span
+                                        class="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 peer-checked:bg-neonCyan peer-checked:text-dark peer-checked:border-neonCyan transition-all">Desarrollo
+                                        Fullstack</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" class="peer sr-only">
+                                    <span
+                                        class="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 peer-checked:bg-neonLime peer-checked:text-dark peer-checked:border-neonLime transition-all">Design
+                                        System</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono text-gray-400 mb-1.5">Cuéntame sobre tu idea</label>
+                            <textarea rows="3" required placeholder="Queremos lanzar una plataforma web interactiva..."
+                                class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full py-4 rounded-xl bg-gradient-to-r from-neonCoral via-neonViolet to-neonCyan text-white font-bold text-sm sm:text-base shadow-lg hover:opacity-95 active:scale-[0.99] transition-all">
+                            Enviar Mensaje 🚀
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 py-8 px-4 border-t border-white/10 text-center text-xs sm:text-sm text-gray-400">
+        <p>Diseñado y programado con 💜 + ☕ por <span class="text-white font-semibold">Magali Borrello</span> — 2026</p>
+    </footer>
+
+    <!-- MODAL DE CASO DE ESTUDIO -->
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div
+            class="bg-surface border border-white/15 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl transform transition-all">
+            <button onclick="closeCaseStudy()" aria-label="Cerrar modal"
+                class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 hover:bg-neonCoral text-white flex items-center justify-center transition-colors">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+            <span id="modal-tag"
+                class="px-3 py-1 rounded-full bg-neonCyan/20 text-neonCyan text-xs font-mono font-bold">Caso de
+                Estudio</span>
+            <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-white mt-3">Título del Proyecto
+            </h3>
+            <p id="modal-desc" class="text-gray-300 text-sm sm:text-base mt-3 leading-relaxed"></p>
+
+            <!-- GALERÍA OPCIONAL DE CAPTURAS -->
+            <div id="modal-gallery-wrap" class="hidden mt-5 space-y-2.5">
+                <div class="flex items-center justify-between text-xs font-mono text-gray-400">
+                    <span>Capturas del caso de estudio</span>
+                    <span class="text-neonCyan">Vista previa sin código</span>
+                </div>
+                <div id="modal-gallery" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4 my-6">
+                <div class="p-4 rounded-2xl bg-dark/70 border border-white/10">
+                    <p class="text-xs font-mono text-neonCoral uppercase mb-1">Reto UX &amp; Técnico</p>
+                    <p id="modal-challenge" class="text-sm text-gray-300"></p>
+                </div>
+                <div class="p-4 rounded-2xl bg-dark/70 border border-white/10">
+                    <p class="text-xs font-mono text-neonLime uppercase mb-1">Impacto Medido</p>
+                    <p id="modal-impact" class="text-sm text-white font-semibold"></p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2" id="modal-stack"></div>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIÓN PERSONALIZADO (NUNCA ALERT) -->
+    <div id="toast-box"
+        class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="px-5 py-3.5 rounded-2xl bg-surface border border-neonCyan/50 shadow-2xl flex items-center gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-neonCyan animate-ping"></span>
+            <p id="toast-message" class="text-sm font-semibold text-white">Mensaje listo</p>
+        </div>
+    </div>
+
+    <!-- BOTÓN FLOTANTE PARA SUBIR -->
+    <button id="scroll-top-btn" onclick="scrollToTop()" aria-label="Volver arriba"
+        class="fixed bottom-6 left-6 sm:left-auto sm:right-6 z-40 w-12 h-12 rounded-full bg-gradient-to-tr from-neonCoral via-neonViolet to-neonCyan text-dark flex items-center justify-center shadow-lg shadow-neonViolet/40 opacity-0 translate-y-4 pointer-events-none transition-all duration-300 hover:scale-110 active:scale-95">
+        <i class="ph-bold ph-arrow-up text-xl"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+  
+        /* Estilos personalizados para efectos 3D, gradientes vibrantes y microinteracciones */
+        body {
+            background-color: #07070D;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Fondo de cuadrícula sutil */
+        .bg-grid-pattern {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        }
+
+        /* Gradiente animado para texto destacado */
+        .text-gradient-vibrant {
+            background: linear-gradient(120deg, #00F5D4, #9B5DE5, #FF4D6D, #FEE440);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 6s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Tarjetas con inclinación 3D */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s ease;
+        }
+
+        .tilt-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(155, 93, 229, 0.28);
+        }
+
+        /* Animación de entrada al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Barra de desplazamiento personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #07070D;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #FF4D6D, #9B5DE5);
+            border-radius: 9999px;
+        }
