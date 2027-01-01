@@ -938,99 +938,53 @@
         </section>
 
         <!-- SECCIÓN CONTACTO VIBRANTE -->
-        <section id="contacto" class="py-24 px-4 sm:px-6 max-w-5xl mx-auto">
+        <!-- SECCIÓN CONTACTO VIBRANTE -->
+        <section id="contacto" class="py-24 px-4 sm:px-6 max-w-4xl mx-auto">
             <div
-                class="reveal rounded-[2.5rem] bg-gradient-to-tr from-neonCoral/20 via-surface to-neonCyan/20 border border-white/15 p-8 sm:p-14 relative overflow-hidden">
-                <div class="relative z-10 grid lg:grid-cols-12 gap-10">
-                    <div class="lg:col-span-5 space-y-5">
-                        <span class="text-neonCyan font-mono text-xs uppercase tracking-widest font-semibold">03 /
-                            Conectemos</span>
-                        <h2 class="font-display font-bold text-3xl sm:text-4xl leading-[1.18] tracking-[-0.015em]">
-                            ¿Creamos algo <span class="text-gradient-vibrant">extraordinario</span> juntos?
-                        </h2>
-                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
-                            Ya sea un producto desde cero, un rediseño UX de alto impacto o liderazgo técnico-creativo,
-                            escríbeme y hagámoslo realidad.
-                        </p>
+                class="reveal rounded-[2.5rem] bg-gradient-to-tr from-neonCoral/20 via-surface to-neonCyan/20 border border-white/15 p-8 sm:p-14 relative overflow-hidden text-center">
+                <div class="relative z-10 flex flex-col items-center space-y-6">
+                    <span class="text-neonCyan font-mono text-xs uppercase tracking-widest font-semibold">03 /
+                        Conectemos</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl leading-[1.15] tracking-[-0.015em] max-w-2xl">
+                        ¿Creamos algo <span class="text-gradient-vibrant">extraordinario</span> juntos?
+                    </h2>
+                    <p class="text-gray-300 text-sm sm:text-base leading-relaxed max-w-xl">
+                        Ya sea un producto desde cero, un rediseño UX de alto impacto o desarrollo Fullstack,
+                        escribime directo y hagámoslo realidad.
+                    </p>
 
-                        <!-- Copiar Email Rápido -->
-                        <div class="pt-2">
-                            <button onclick="copyEmail()"
-                                class="inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-dark/80 border border-white/15 hover:border-neonCyan text-sm font-mono text-white transition-all">
-                                <i class="ph-duotone ph-envelope-simple text-neonCyan text-lg"></i>
-                                <span id="email-text">magaliborrello@gmail.com</span>
-                                <i class="ph-bold ph-copy text-gray-400"></i>
-                            </button>
-                        </div>
+                    <!-- Email directo + botón copiar -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 w-full">
+                        <a href="mailto:magaliborrello@gmail.com"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-neonCoral via-neonViolet to-neonCyan text-white font-bold text-sm sm:text-base shadow-lg hover:opacity-95 hover:scale-[1.02] active:scale-[0.99] transition-all">
+                            <i class="ph-duotone ph-envelope-simple text-xl"></i>
+                            <span id="email-text">magaliborrello@gmail.com</span>
+                        </a>
 
-                        <!-- Redes -->
-                        <div class="flex gap-3 pt-2">
-                            <a href="#contacto" aria-label="Dribbble"
-                                class="w-11 h-11 rounded-full bg-white/10 hover:bg-neonCoral hover:text-white flex items-center justify-center transition-all">
-                                <i class="ph-bold ph-dribbble-logo text-xl"></i>
-                            </a>
-                            <a href="https://github.com/MagaliBelen" aria-label="GitHub"
-                                class="w-11 h-11 rounded-full bg-white/10 hover:bg-neonCyan hover:text-dark flex items-center justify-center transition-all">
-                                <i class="ph-bold ph-github-logo text-xl"></i>
-                            </a>
-                            <a href="https://www.linkedin.com/in/magali-julian-borrello-28a59a203/" aria-label="LinkedIn"
-                                class="w-11 h-11 rounded-full bg-white/10 hover:bg-neonViolet hover:text-white flex items-center justify-center transition-all">
-                                <i class="ph-bold ph-linkedin-logo text-xl"></i>
-                            </a>
-                        </div>
+                        <button onclick="copyEmail()"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-dark/80 border border-white/15 hover:border-neonCyan text-sm font-mono text-white transition-all">
+                            <i class="ph-bold ph-copy text-neonCyan text-lg"></i>
+                            Copiar email
+                        </button>
                     </div>
 
-                    <!-- Formulario Interactivo -->
-                    <form id="contact-form" onsubmit="handleContactSubmit(event)"
-                        class="lg:col-span-7 space-y-4 bg-dark/70 backdrop-blur-xl p-6 sm:p-8 rounded-3xl border border-white/10">
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-mono text-gray-400 mb-1.5">Tu Nombre</label>
-                                <input type="text" required placeholder="Ej. Sofía Méndez"
-                                    class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-mono text-gray-400 mb-1.5">Tu Email</label>
-                                <input type="email" required placeholder="sofia@empresa.com"
-                                    class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-mono text-gray-400 mb-1.5">¿Qué necesitas?</label>
-                            <div class="flex flex-wrap gap-2">
-                                <label class="cursor-pointer">
-                                    <input type="checkbox" class="peer sr-only" checked>
-                                    <span
-                                        class="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 peer-checked:bg-neonCoral peer-checked:text-white peer-checked:border-neonCoral transition-all">Diseño
-                                        UX/UI</span>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="checkbox" class="peer sr-only">
-                                    <span
-                                        class="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 peer-checked:bg-neonCyan peer-checked:text-dark peer-checked:border-neonCyan transition-all">Desarrollo
-                                        Fullstack</span>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="checkbox" class="peer sr-only">
-                                    <span
-                                        class="inline-block px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-300 peer-checked:bg-neonLime peer-checked:text-dark peer-checked:border-neonLime transition-all">Design
-                                        System</span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-mono text-gray-400 mb-1.5">Cuéntame sobre tu idea</label>
-                            <textarea rows="3" required placeholder="Queremos lanzar una plataforma web interactiva..."
-                                class="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white text-sm focus:outline-none focus:border-neonCyan transition-colors"></textarea>
-                        </div>
-
-                        <button type="submit"
-                            class="w-full py-4 rounded-xl bg-gradient-to-r from-neonCoral via-neonViolet to-neonCyan text-white font-bold text-sm sm:text-base shadow-lg hover:opacity-95 active:scale-[0.99] transition-all">
-                            Enviar Mensaje 🚀
-                        </button>
-                    </form>
+                    <!-- Redes -->
+                    <div class="flex gap-3 pt-3">
+                        <a href="#contacto" aria-label="Dribbble"
+                            class="w-11 h-11 rounded-full bg-white/10 hover:bg-neonCoral hover:text-white flex items-center justify-center transition-all">
+                            <i class="ph-bold ph-dribbble-logo text-xl"></i>
+                        </a>
+                        <a href="https://github.com/MagaliBelen" target="_blank" rel="noopener noreferrer"
+                            aria-label="GitHub"
+                            class="w-11 h-11 rounded-full bg-white/10 hover:bg-neonCyan hover:text-dark flex items-center justify-center transition-all">
+                            <i class="ph-bold ph-github-logo text-xl"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/magali-julian-borrello-28a59a203/" target="_blank"
+                            rel="noopener noreferrer" aria-label="LinkedIn"
+                            class="w-11 h-11 rounded-full bg-white/10 hover:bg-neonViolet hover:text-white flex items-center justify-center transition-all">
+                            <i class="ph-bold ph-linkedin-logo text-xl"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
