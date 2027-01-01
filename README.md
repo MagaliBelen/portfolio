@@ -2,7 +2,7 @@
 
 Portfolio web orientado a sistemas de diseño, interfaces de alta densidad operativa y desarrollo Fullstack. Desplegado como sitio estático en GitHub Pages.
 
-- **Sitio en vivo:** `https://MagaliBelen.github.io/portfolio/`
+- **Sitio en vivo:** [`https://MagaliBelen.github.io/portfolio/`](https://magalibelen.github.io/portfolio/)
 - **LinkedIn:** https://www.linkedin.com/in/magali-julian-borrello-28a59a203/
 - **GitHub:** https://github.com/MagaliBelen
 
