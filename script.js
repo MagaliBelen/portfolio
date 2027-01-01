@@ -52,6 +52,14 @@
                 challenge: "Entregar una presencia editable por el equipo no técnico sin romper el ritmo visual ni la responsive design.",
                 impact: "Caso de estudio privado; publicación ágil de secciones y campañas manteniendo consistencia de marca.",
                 stack: ["WordPress", "PHP", "CSS", "JavaScript", "MySQL", "UX/UI"]
+            },
+            {
+                tag: "Side Project · Código público",
+                title: "Combinador de Colores para Prendas",
+                desc: "Proyecto personal hecho por entretenimiento: subís una foto de cualquier prenda, la app identifica su color principal y propone combinaciones armónicas listas para armar looks.",
+                challenge: "Traducir teoría del color en una experiencia rápida, visual y fácil de entender desde cualquier dispositivo.",
+                impact: "Repositorio público en GitHub; exploración práctica de procesamiento de imágenes, paletas dinámicas y UI interactiva.",
+                stack: ["HTML", "CSS", "JavaScript"]              
             }
         ];
 
